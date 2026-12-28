@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} | KHub Analytics Demo</title><style>
+:root{--bg:#f5f7fb;--ink:#14233b;--muted:#587087;--accent:#0b4e91;--gold:#d59c27;--line:#dce5ef;--card:#fff;--danger:#9a2e30}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:var(--ink);line-height:1.5}
+header{background:#102c51;color:#fff;border-bottom:4px solid var(--gold)}.shell{max-width:1080px;margin:auto;padding:0 24px}
+.headerinner{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:16px 0}
+.brand{font-weight:800;letter-spacing:.02em;font-size:1.13rem}.brand small{display:block;font-weight:400;color:#b9d3ee;font-size:.75rem}
+header a{color:#fff;text-decoration:none}.userbar{font-size:.85rem;color:#e3effc;display:flex;align-items:center;gap:12px}
+main{padding-top:30px!important;padding-bottom:60px!important}h1{font-size:1.75rem;margin:0 0 8px}h2{font-size:1.13rem;margin:0 0 14px}h3{margin:12px 0}
+p{color:#40546b}.lede{color:#59748b;margin:0 0 24px}.muted{color:var(--muted)}.badge{font-size:.72rem;border-radius:100px;padding:5px 10px;font-weight:750;background:#eaf1f8;color:#255d86}
+.alert{background:#fff9e9;border:1px solid #eacb79;color:#744d15;border-radius:8px;padding:13px 16px;font-size:.93rem;margin:15px 0 25px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:24px;box-shadow:0 2px 13px rgba(10,34,65,.04);margin:18px 0}
+label{font-size:.88rem;display:block;font-weight:650;color:#304865;margin:9px 0 5px}input,select{border:1px solid #a9bcce;border-radius:8px;padding:11px 12px;background:white;font:inherit;color:var(--ink);width:100%;margin-bottom:6px}
+button,.button{display:inline-block;border:0;border-radius:8px;background:var(--accent);color:white;padding:11px 16px;font-size:.95rem;font-weight:700;cursor:pointer;text-decoration:none}
+button:hover,.button:hover{filter:brightness(1.08)}.ghost{background:transparent;border:1px solid #a4bdd8;color:#2c5e86;padding:7px 12px}.link{color:#165997;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.checkgroup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.checkrow{display:flex;align-items:center;gap:8px;background:#f7f9fd;border:1px solid var(--line);border-radius:8px;padding:10px;margin:0;font-size:.93rem}.checkrow input{width:auto;margin:0}
+.metric{background:#f4f8fc;border:1px solid #e1ebf5;border-radius:9px;padding:12px}.metric strong{font-size:1.2rem;display:block}
+table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#eff4fa;color:#395670;font-weight:750}table tr:last-child td{border:0}.scroll{overflow:auto}
+footer{border-top:1px solid var(--line);padding:20px;text-align:center;font-size:.78rem;color:#64809a}.tiny{font-size:.77rem}.error{background:#fff0f0;color:var(--danger);border:1px solid #f1c0c0;padding:12px;border-radius:8px}
+@media(max-width:650px){.grid,.grid3,.checkgroup{grid-template-columns:1fr}.shell{padding:0 15px}.headerinner{display:block}.userbar{margin-top:12px}.card{padding:15px}h1{font-size:1.45rem}}
+</style></head><body><header><div class="shell headerinner"><a class="brand" href="/">KHub · Engagement Analytics<small>PSHS-BRC · MIT 103 working slice (synthetic data)</small></a>
+{% if user %}<div class="userbar"><span>{{user.display_name}}</span><form action="/logout" method="post" style="margin:0"><input type="hidden" name="csrf" value="{{user.csrf_token}}"><button class="ghost" type="submit" style="color:white;border-color:#a1bad6">Sign out</button></form></div>{% endif %}</div></header>
+<main class="shell">{% block content %}{% endblock %}</main><footer>Academic prototype only · No live KHub connection · No real learner information</footer></body></html>

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block content %}
+<a href="/" class="link tiny">← Back to reports</a><br><br><span class="badge">Saved and retrievable · SQLite</span>
+<h1>Cross-section engagement report #{{report.id}}</h1>
+<p class="lede">{{report.start_date}} to {{report.end_date}} · Filter: {{report.indicator}} · Stored {{report.created_at[:19].replace('T',' ')}} UTC</p>
+<div class="alert"><b>Interpretation note:</b> {{data.source_notice}} Selected results identify records for human review only.</div>
+<div class="card"><h2>Section summaries</h2><div class="scroll"><table><thead><tr><th>Section</th><th>Enrolled</th><th>Available source records</th><th>Recorded views</th><th>View rate*</th><th>Unknown records</th></tr></thead><tbody>
+{% for s in data.sections %}<tr><td><b>{{s.section}}</b><div class="tiny muted">{{s.section_name}}</div></td><td>{{s.enrolled}}</td><td>{{s.available_records}} / {{s.expected_records}}</td><td>{{s.recorded_views}}</td><td>{% if s.view_rate is not none %}{{s.view_rate}}%{% else %}N/A{% endif %}</td><td>{{s.unknown_records}}</td></tr>{% endfor %}
+</tbody></table></div><p class="tiny muted">* View rate = recorded views ÷ available source records. It does not measure learning or overall engagement. Records outside the selected period are excluded.</p></div>
+<div class="card"><h2>Follow-up candidates ({{data.candidates|length}})</h2>
+<p class="tiny muted">Synthetic learner codes; shown only for authorized teacher sections. Confirm real-world context before any action.</p>
+<div class="scroll"><table><thead><tr><th>Learner code</th><th>Section</th><th>Activity</th><th>Recorded observation</th><th>Source date</th></tr></thead><tbody>
+{% for r in data.candidates %}<tr><td>{{r.learner}}</td><td>{{r.section}}</td><td>{{r.activity}}</td><td>{{r.reason}}</td><td>{{r.event_date}}</td></tr>{% else %}<tr><td colspan="5">No source records meet this criterion. This does not establish complete learner engagement.</td></tr>{% endfor %}
+</tbody></table></div></div>
+<div class="card"><h2>Other supported source indicators</h2><div class="grid3">{% for s in data.sections %}<div class="metric"><div class="tiny muted">{{s.section}}</div><strong>{{s.recorded_submissions}}/{{s.submission_denominator}}</strong><div class="tiny">Recorded submissions</div><hr style="border:0;border-top:1px solid #d8e4f0"><strong>{{s.completion_records}}/{{s.completion_denominator}}</strong><div class="tiny">Recorded completions</div></div>{% endfor %}</div></div>
+{% endblock %}

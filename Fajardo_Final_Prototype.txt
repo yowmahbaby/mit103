@@ -1,0 +1,60 @@
+MIT 103 — FINAL PROTOTYPE SUBMISSION DETAILS
+===========================================
+Student: Roffe R. Fajardo
+System: KHub Cross-Section Engagement Analytics Module for PSHS-BRC
+Starred requirement selected for this prototype: FR-09 — Generate a Consolidated Engagement Summary
+
+REPOSITORY LINK :
+https://github.com/yowmahbaby/mit103/tree/main/final-prototype
+
+EXISTING COURSE REPOSITORY:
+https://github.com/yowmahbaby/mit103
+
+LIVE DEPLOYED APP:
+tested locally
+
+TEST LOGINS (local):
+Teacher A   username: teacher1   password: KHubDemo!2026
+Teacher B   username: teacher2   password: KHubDemo!2026
+Admin       username: admin      password: KHubAdmin!2026
+
+RUN INSTRUCTIONS:
+1. Clone the repository or download it as a ZIP from GitHub.
+2. Open a terminal in the repository's final-prototype directory.
+3. Make sure Python 3.10+ is installed.
+4. Install dependencies:  python -m pip install -r requirements.txt
+5. Run server:           python run.py
+6. Open:                 http://127.0.0.1:8000
+7. Sign in with a test account above.
+8. Teacher A selects any authorized section(s), reporting period and filter.
+9. Click "Generate and save report" to validate, compute, save and display a report.
+10. Return to the dashboard and reopen the saved report; restart the app and verify it is retained.
+11. To run automated checks: python -m pip install -r requirements-dev.txt
+                            python -m pytest -q
+12. To reproduce local non-functional measurement: python benchmark.py
+
+END-TO-END EVIDENCE:
+Input       Teacher section selection, start/end dates, follow-up indicator
+Validation  Session/CSRF check; role and section permission; date/filter validation
+Processing  Source-backed synthetic section and learner-level calculations
+Storage     Persistent SQLite: instance/khub_demo.sqlite3 (saved_reports, audit_events)
+Output      Saved cross-section report ID, section summaries and review-candidate list
+
+TWO ADDITIONAL WORKING FUNCTIONS:
+1. Authorized course selection / deny out-of-scope sections (FR-01, FR-02, FR-03)
+2. Filter learner activity observations for teacher review (FR-11, FR-12)
+
+NON-FUNCTIONAL EVIDENCE:
+Run python benchmark.py for a reproducible p95 local response-time benchmark.
+The provisional target is 2,000 ms for four synthetic sections; the actual
+output must be reported from the student's run environment. This is not a
+realistic production network performance claim.
+
+IMPORTANT LIMITATIONS:
+- Standalone proof of concept only; not integrated with school KHub/Moodle.
+- Synthetic data only; no actual student records, grades, or credentials.
+- Localhost-only demo credentials. Not hardened or approved for public deployment.
+- Three actual teacher usability sessions and verified participant findings
+  remain required; do not represent simulated or automated tests as those sessions.
+- If faculty require a publicly accessible website instead of a repository,
+  additional deployment and security work is needed.

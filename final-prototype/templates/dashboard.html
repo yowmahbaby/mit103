@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block content %}
+<span class="badge">FR-09 · starred requirement candidate</span>
+<h1>Create a consolidated report</h1><p class="lede">Select authorized KHub-style sections and a date range. The report is validated, computed and saved to SQLite for future retrieval.</p>
+<div class="alert"><b>Demonstration only:</b> events in this dataset are synthetic. A missing event is treated as unknown, never as proof that a learner did not participate.</div>
+<section class="grid"><div class="card"><h2>Analytics criteria</h2>
+<form method="post" action="/reports"><input type="hidden" name="csrf" value="{{user.csrf_token}}">
+<label>Course-sections you can access</label><div class="checkgroup">{% for s in sections %}<label class="checkrow"><input type="checkbox" name="section_ids" value="{{s.id}}" {% if loop.index <= 2 %}checked{% endif %}>{{s.code}} <span class="tiny muted">· {{s.name}}</span></label>{% endfor %}</div>
+<p class="tiny muted">Choose two or more for a cross-section comparison (one section is also permitted).</p>
+<div class="grid"><div><label for="start_date">Start date</label><input type="date" name="start_date" id="start_date" value="{{start_date}}" required></div><div><label for="end_date">End date</label><input type="date" name="end_date" id="end_date" value="{{end_date}}" required></div></div>
+<label for="indicator">Follow-up record filter</label><select name="indicator" id="indicator"><option value="all">All supported recorded indicators</option><option value="view">No recorded view</option><option value="submission">No recorded submission (assignments)</option><option value="completion">Incomplete recorded status</option></select>
+<p class="tiny muted">Filters identify records for teacher review; they do not diagnose motivation, attendance, or achievement.</p>
+<button type="submit">Generate and save report</button></form></div>
+<div class="card"><h2>Saved reports</h2>{% if reports %}<div class="scroll"><table><thead><tr><th>ID</th><th>Period</th><th>Action</th></tr></thead><tbody>{% for report in reports %}<tr><td>#{{report.id}}</td><td>{{report.start_date}} – {{report.end_date}}<div class="tiny muted">{{report.indicator}}</div></td><td><a class="link" href="/reports/{{report.id}}">Open</a></td></tr>{% endfor %}</tbody></table></div>{% else %}<p>No reports saved yet. Generate your first report to demonstrate storage and retrieval.</p>{% endif %}</div></section>
+{% endblock %}
